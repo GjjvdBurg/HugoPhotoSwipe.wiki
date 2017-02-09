@@ -508,12 +508,12 @@ variable:
 This tells HugoPhotoSwipe where to place the resized photos that it will 
 create. Finally, we change the ``url_prefix`` variable to:
 
-    url_prefix: /pics/
+    url_prefix: /pics
 
 The ``url_prefix`` variable will be used to make sure the links on your site 
 actually point to the photo files. This variable is closely linked to the 
 ``output_dir`` variable. Because Hugo maps ``static`` to ``/`` in the final 
-website, ``static/pics/`` will be mapped to ``/pics/``.
+website, ``static/pics`` will be mapped to ``/pics``.
 
 ### Adding our first album
 
