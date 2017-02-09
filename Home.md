@@ -3,6 +3,21 @@
 In this guide we will set up a simple website using Hugo and HugoPhotoSwipe. We will first set up our entire Hugo configuration and then set up the HugoPhotoSwipe configuration. You can find the complete source code for the final result of this tutorial [here](https://github.com/GjjvdBurg/HugoPhotoSwipe-Demo) with a demonstration 
 page [here](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo/).
 
+### Table of Contents
+
+* [Installation](#installation)
+* [Setting up Hugo](#setting-up-hugo)
+  *  [Initializing our site](#initializing-our-site)
+  *  [Adding layouts and shortcodes](#adding-layouts-and-shortcodes)
+  *  [Adding static files](#adding-static-files)
+* [Setting up HugoPhotoSwipe](#setting-up-hugophotoswipe)
+  * [Initializing HugoPhotoSwipe](#initializing-hugophotoswipe)
+  * [Adding our first album](#adding-our-first-album)
+  * [Adding our second album](#adding-our-second-album)
+* [Viewing the site](#viewing-the-site)
+
+
+
 ## Installation
 
 Before we begin, make sure you install [hugo](https://gohugo.io/) using the 
