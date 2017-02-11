@@ -1,7 +1,12 @@
 # HugoPhotoSwipe Walkthrough
 
-In this guide we will set up a simple website using Hugo and HugoPhotoSwipe. We will first set up our entire Hugo configuration and then set up the HugoPhotoSwipe configuration. You can find the complete source code for the final result of this tutorial [here](https://github.com/GjjvdBurg/HugoPhotoSwipe-Demo) with a demonstration 
+In this guide we will set up a simple website using Hugo and HugoPhotoSwipe.  
+We will first set up our entire Hugo configuration and then set up the 
+HugoPhotoSwipe configuration. You can find the complete source code for the 
+final result of this tutorial 
+[here](https://github.com/GjjvdBurg/HugoPhotoSwipe-Demo) with a demonstration 
 page [here](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo/).
+
 
 ### Table of Contents
 
@@ -15,7 +20,9 @@ page [here](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo/).
   * [Adding our first album](#adding-our-first-album)
   * [Adding our second album](#adding-our-second-album)
 * [Viewing the site](#viewing-the-site)
-
+* [Extras](#extras)
+  * [Optimizing JPEGs](#optimizing-jpegs)
+  * [Using Javascript SmartCrop](#using-javascript-smartcrop)
 
 
 ## Installation
@@ -523,12 +530,21 @@ variable:
 This tells HugoPhotoSwipe where to place the resized photos that it will 
 create. Finally, we change the ``url_prefix`` variable to:
 
-    url_prefix: /pics
+    url_prefix: /pics/
 
 The ``url_prefix`` variable will be used to make sure the links on your site 
 actually point to the photo files. This variable is closely linked to the 
 ``output_dir`` variable. Because Hugo maps ``static`` to ``/`` in the final 
-website, ``static/pics`` will be mapped to ``/pics``.
+website, ``static/pics/`` will be mapped to ``/pics/``.
+
+**Side-note**: The setup we're describing here is hosted on GitHub pages, at 
+[gjjvdburg.github.io/HugoPhotoSwipe-Demo](gjjvdburg.github.io/HugoPhotoSwipe-Demo).
+In that case, ``/static/pics`` is actually mapped to 
+``HugoPhotoSwipe-Demo/pics`` (remember ``/`` is the root of your domain, so 
+that would be ``gjjvdburg.github.io`` for me). So in the configuration you'll 
+find on GitHub we use ``url_prefix: /HugoPhotoSwipe-Demo/pics``. So remember: 
+if you're photos are not showing up as expected, make sure that the urls in 
+the HTML that Hugo generates correspond to where the files actually are.
 
 ### Adding our first album
 
@@ -621,3 +637,59 @@ To view the site, go back to the the Hugo root directory and type
 Then open [localhost:1313](http://localhost:1313) in your browser, and you 
 should be able to see your Hugo site.
 
+## Extras
+
+### Optimizing JPEGs
+
+On the web, bandwidth is important. To optimize the size of the photos that 
+HugoPhotoSwipe generates a number of options are available in the 
+configuration file. These options are only useful when the ``jpg`` output 
+format is used and correspond to [the Pillow ``save()`` method for 
+JPEGs](https://pillow.readthedocs.io/en/3.1.x/handbook/image-file-formats.html#jpeg).
+
+* When the option ``jpeg_optimize`` is set to ``True``, extra effort is taken 
+  to find the best way to save the image file.
+
+* If the option ``jpeg_progressive`` is set to ``True``, the image will be 
+  saved as a [progressive 
+  JPEG](https://en.wikipedia.org/wiki/JPEG#JPEG_compression).  When the image 
+  is viewed online, it will become progressively more detailed while the full 
+  image is downloaded.
+
+* Finally, the ``jpeg_quality`` settings determines the image quality on a 
+  scale from 1 (worst) to 95 (best). The higher this setting the larger the 
+  filesize will be.
+
+
+### Using Javascript SmartCrop
+
+If you're unsatisfied with the cropped photos that 
+[SmartCrop.py](https://github.com/hhatto/smartcrop.py) generates, you may want 
+to check if using [SmartCrop.js](https://github.com/jwagner/smartcrop.js/) 
+improves things.
+
+To use SmartCrop.js in HugoPhotoSwipe, install 
+[smartcrop-cli](https://github.com/jwagner/smartcrop-cli), which allows you to 
+use SmartCrop from the command line. To install this, you'll first need to 
+install [npm](https://www.npmjs.com/) if you haven't already (installation 
+instructions are 
+[here](https://docs.npmjs.com/getting-started/installing-node)).
+
+Then, install ``smartcrop-cli`` using:
+
+    npm install -g smartcrop-cli
+
+(``-g`` installs it globally on your computer, if you don't want this simply 
+remove this flag). After the installation, you should be left with a 
+``smartcrop-cli`` directory inside a ``node_modules`` directory. In there 
+you'll find an executable file called ``smartcrop-cli.js``. Record the 
+location of this file.
+
+Now we can configure HugoPhotoSwipe to use SmartCrop.js. To do this, open the 
+``hugophotoswipe.yml`` file, and edit the following lines to:
+
+    smartcrop_js_path: /path/to/smartcrop-cli.js
+    use_smartcrop_js: True
+
+That's it! HugoPhotoSwipe should now use SmartCrop.js for thumbnail 
+generation.
