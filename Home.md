@@ -23,6 +23,7 @@ page [here](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo/).
 * [Extras](#extras)
   * [Optimizing JPEGs](#optimizing-jpegs)
   * [Using Javascript SmartCrop](#using-javascript-smartcrop)
+  * [Custom fields in the TOML](#custom-fields-in-the-toml)
 
 
 ## Installation
@@ -693,3 +694,26 @@ Now we can configure HugoPhotoSwipe to use SmartCrop.js. To do this, open the
 
 That's it! HugoPhotoSwipe should now use SmartCrop.js for thumbnail 
 generation.
+
+### Custom Fields in the TOML
+
+HugoPhotoSwipe allows you to add additional fields to the TOML front matter of 
+the Markdown file of a gallery, using the ``properties`` field in the 
+``album.yml`` file. Here's an example:
+
+If you place this in the ``album.yml`` file:
+
+```yaml
+properties:
+  animal: dog
+```
+
+then you get this in the front matter of your markdown file:
+
+```markdown
+animal = "dog"
+```
+
+This allows you to use your gallery whatever way you like, for instance by 
+combining these properties with the Hugo 
+[markdownify](https://gohugo.io/templates/functions/#markdownify) function.
