@@ -711,9 +711,45 @@ properties:
 then you get this in the front matter of your markdown file:
 
 ```markdown
-animal = "dog"
+animal = """dog"""
 ```
 
-This allows you to use your gallery whatever way you like, for instance by 
+This allows you to use your gallery whatever way you like, especially when 
 combining these properties with the Hugo 
-[markdownify](https://gohugo.io/templates/functions/#markdownify) function.
+[markdownify](https://gohugo.io/templates/functions/#markdownify) function. 
+For example, say you have some long text in the ``album.yml`` file:
+
+```yaml
+properties:
+  text: >
+    This is some text that we want to have *above* our gallery.
+
+
+    We want newlines in there too. We also want a 
+    [link](https://github.com/GjjvdBurg/HugoPhotoSwipe).
+
+```
+
+This gives the following in the front matter of the markdown file:
+
+```markdown
+
+text: """This is some text that we want to have *above* our gallery.
+
+We want newlines in there too. We also want a 
+[link](https://github.com/GjjvdBurg/HugoPhotoSwipe).
+"""
+
+```
+
+Note that we lost a newline in the conversion, so two newlines in yaml are one 
+newline in the TOML. You can use this as follows in a Hugo template:
+
+
+```html
+
+{{ .Params.text | markdownify }}
+
+```
+
+which would convert this to HTML.
