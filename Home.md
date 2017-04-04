@@ -540,7 +540,7 @@ actually point to the photo files. This variable is closely linked to the
 website, ``static/pics/`` will be mapped to ``/pics/``.
 
 **Side-note**: The setup we're describing here is hosted on GitHub pages, at 
-[gjjvdburg.github.io/HugoPhotoSwipe-Demo](gjjvdburg.github.io/HugoPhotoSwipe-Demo).
+[gjjvdburg.github.io/HugoPhotoSwipe-Demo](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo).
 In that case, ``/static/pics`` is actually mapped to 
 ``HugoPhotoSwipe-Demo/pics`` (remember ``/`` is the root of your domain, so 
 that would be ``gjjvdburg.github.io`` for me). So in the configuration you'll 
