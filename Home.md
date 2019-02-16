@@ -33,7 +33,7 @@ Before we begin, make sure you install [hugo](https://gohugo.io/) using the
 [installation instructions](https://gohugo.io/overview/installing/) on the 
 site. Next, make sure to install HugoPhotoSwipe with
 
-    pip install --process-dependency-links hugophotoswipe
+    pip install hugophotoswipe
 
 Finally, download PhotoSwipe from the [PhotoSwipe 
 Github](https://github.com/dimsemenov/photoswipe). The easiest way to do this 
