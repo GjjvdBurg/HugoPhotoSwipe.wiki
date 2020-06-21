@@ -7,6 +7,8 @@ final result of this tutorial
 [here](https://github.com/GjjvdBurg/HugoPhotoSwipe-Demo) with a demonstration 
 page [here](https://gjjvdburg.github.io/HugoPhotoSwipe-Demo/).
 
+Throughout the demo commands that are meant to be typed into a terminal will
+be marked with a ``$`` symbol.
 
 ### Table of Contents
 
@@ -33,7 +35,9 @@ Before we begin, make sure you install [hugo](https://gohugo.io/) using the
 [installation instructions](https://gohugo.io/overview/installing/) on the 
 site. Next, make sure to install HugoPhotoSwipe with
 
-    pip install hugophotoswipe
+```
+$ pip install hugophotoswipe
+```
 
 Finally, download PhotoSwipe from the [PhotoSwipe 
 Github](https://github.com/dimsemenov/photoswipe). The easiest way to do this 
@@ -48,15 +52,21 @@ the ZIP file to somewhere on your computer, we'll use these files later.
 We will start by setting up a basic Hugo photo site. Create a new Hugo site 
 using:
 
-    hugo new site hps_example
+```
+$ hugo new site hps_example
+```
 
 Change to the newly created website with
 
-    cd hps_example
+```
+$ cd hps_example
+```
 
 The directory in which you are now should contain:
 
-    archetypes/  config.toml  content/  data/  layouts/  static/  themes/
+```
+$ archetypes/  config.toml  content/  data/  layouts/  static/  themes/
+```
 
 This directory will be called the **Hugo root directory** below.
 
@@ -64,14 +74,23 @@ We will assume that one of the types of content on your site will be photo
 galleries. So, we start off by creating a new subdirectory in the ``content`` 
 directory as follows
 
-    mkdir content/galleries
+```
+$ mkdir content/galleries
+```
 
 ### Adding layouts and shortcodes
 
 The ``layouts`` directory in the Hugo root directory contains all the 
-information for how our site will look (we won't use themes in this example).  
-First, we create a file called ``index.html`` in the ``layouts`` directory, 
-which contains the following HTML code
+information for how our site will look (we won't use themes in this example).
+If you do have a theme with your site, you'll have to incorporate this 
+configuration into the layout directory of your theme.
+
+#### Cover images
+
+First, we create a file called ``index.html`` in the ``layouts`` directory
+for our gallery overview page (which contains the cover images). 
+This file simply iterates over each of the galleries and adds a cover image
+that links to to the full gallery:
 
 ```html
 <html>
@@ -90,7 +109,9 @@ which contains the following HTML code
 
 Exactly how this works will become more clear later on, but for now we can see 
 that we iterate over all pages, add a title for each page and add an image for 
-each page. These images will be the *coverimages* of the photo albums.
+each page. These images will be the *cover images* of the photo albums.
+
+#### Shortcodes
 
 Moving on, we now add the shortcodes that Hugo will use to process the output 
 of HugoPhotoSwipe. First, create a ``shortcodes`` subdirectory in the 
@@ -117,6 +138,8 @@ The second file is ``wrap.html``, which simply contains
 ```html
 {{ .Inner }}
 ```
+
+#### Gallery configuration
 
 Finally, we need to tell Hugo what HTML we want to use for the galleries 
 themselves. For this, we create a subdirectory of the ``layouts`` directory 
@@ -193,6 +216,9 @@ with the content:
 </html>
 ```
 
+Again, if you have an existing theme or layout, you may have to incorporate this
+into an existing file.
+
 ### Adding static files
 
 For our PhotoSwipe galleries to actually work, we will need the CSS and 
@@ -201,7 +227,9 @@ these files will be placed in the ``static`` directory of your Hugo root
 directory. To keep things organized, we create two subdirectories in the 
 ``static`` directory:
 
-    mkdir static/{css,js}
+```
+$ mkdir static/{css,js}
+```
 
 Next, copy all the CSS files from PhotoSwipe into the ``static/css`` folder.
 This should then contain a ``photoswipe.css`` file and a ``default-skin`` 
@@ -210,7 +238,9 @@ folder.
 Then, copy all the PhotoSwipe Javascript files that you downloaded before and 
 place them in the ``static/js`` directory. This folder should now contain:
 
-    photoswipe.js  photoswipe.min.js  photoswipe-ui-default.js photoswipe-ui-default.min.js
+```
+$ photoswipe.js  photoswipe.min.js  photoswipe-ui-default.js photoswipe-ui-default.min.js
+```
 
 Finally, in the ``static/js`` folder create a file ``pswp_gallery.js``, with 
 the following content
@@ -505,34 +535,46 @@ This completes the Hugo configuration.
 In your Hugo root directory directory, create a ``src`` directory, with a 
 subdirectory for the ``photos``:
 
-    mkdir -p src/photos
+```
+$ mkdir -p src/photos
+```
 
 You can use the ``src`` directory also for other things (for instance for sass 
 files), but we won't go into that here. Change to the newly created directory
 
-    cd src/photos
+```
+$ cd src/photos
+```
 
 Now we can initialize HugoPhotoSwipe. We do this with:
 
-    hps init
+```
+$ hps init
+```
 
 This creates a settings file called ``hugophotoswipe.yml``. If you're not 
 familiar with the YAML fileformat, you might want to quickly check out the 
 [Wikipedia article about it](https://en.wikipedia.org/wiki/YAML). In the 
 ``hugophotoswipe.yml`` file, we first change the ``markdown_dir`` variable:
 
-    markdown_dir: ../../content/galleries/
+```
+$ markdown_dir: ../../content/galleries/
+```
 
 The ``markdown_dir`` variable is the place where Hugo expects to find the 
 Markdown files to process. Next, we change the ``output_dir`` 
 variable:
 
-    output_dir: ../../static/pics/
+```
+$ output_dir: ../../static/pics/
+```
 
 This tells HugoPhotoSwipe where to place the resized photos that it will 
 create. Finally, we change the ``url_prefix`` variable to:
 
-    url_prefix: /pics/
+```
+$ url_prefix: /pics/
+```
 
 The ``url_prefix`` variable will be used to make sure the links on your site 
 actually point to the photo files. This variable is closely linked to the 
@@ -552,7 +594,9 @@ the HTML that Hugo generates correspond to where the files actually are.
 
 In the ``src/photos`` directory, we can now create a new album with
 
-    hps new cats
+```
+$ hps new cats
+```
 
 This creates a directory ``cats`` that contains an ``album.yml`` file and an 
 empty ``photos`` directory. For this example, we fill the ``photos`` directory 
@@ -562,18 +606,22 @@ photos if you like. Now that we've added our photos, we open the ``album.yml``
 file to set the album properties. Change the first few fields to the 
 following:
 
-    title: Cute Cats!
-    album_date: "2017-02-07T22:53:32-05:00"
-    properties:
-       animal: cat
-    copyright:
-    coverimage: pexels-photo-127028.jpeg
+```yaml
+title: Cute Cats!
+album_date: "2017-02-07T22:53:32-05:00"
+properties:
+   animal: cat
+copyright:
+coverimage: pexels-photo-127028.jpeg
+```
 
 Notice the quotes around the ``album_date`` field, these are important. Once 
 you're done editing, go back to the directory with the ``hugophotoswipe.yml`` 
 file, and type
 
-    hps update
+```
+$ hps update
+```
 
 This will create the resized photos in the output directory we specified in 
 the ``hugophotoswipe.yml`` settings file, and it will create the ``cats.md`` 
@@ -609,22 +657,28 @@ Of course, a photo site with one album isn't much to look at, so we add a
 second album to our site as well. Go back to the ``src/photos`` directory, and 
 type
 
-    hps new dogs
+```
+$ hps new dogs
+```
 
 Again, we add some photos to the ``dogs/photos`` directory, and we edit the 
 first few lines of the ``album.yml`` file to read:
 
-    title: Cute Dogs!
-    album_date: "2017-02-07T23:14:55-05:00"
-    properties:
-        animal: dog
-    copyright:
-    coverimage: wall-animal-dog-pet.jpg
+```yaml
+title: Cute Dogs!
+album_date: "2017-02-07T23:14:55-05:00"
+properties:
+    animal: dog
+copyright:
+coverimage: wall-animal-dog-pet.jpg
+```
 
 Go back to the ``src/photos`` directory (where the ``hugophotoswipe.yml`` file 
 is), and type
 
-    hps update
+```
+$ hps update
+```
 
 If everything goes according to design, HugoPhotoSwipe will recognize that 
 nothing has changed to the ``cats`` album and that a new ``dogs`` album has 
@@ -662,7 +716,9 @@ cleanup all files generated by HugoPhotoSwipe.
 
 To view the site, go back to the the Hugo root directory and type
 
-    hugo -w server
+```
+$ hugo -w server
+```
 
 Then open [localhost:1313](http://localhost:1313) in your browser, and you 
 should be able to see your Hugo site.
@@ -707,7 +763,9 @@ instructions are
 
 Then, install ``smartcrop-cli`` using:
 
-    npm install -g smartcrop-cli
+```
+$ npm install -g smartcrop-cli
+```
 
 (``-g`` installs it globally on your computer, if you don't want this simply 
 remove this flag). After the installation, you should be left with a 
@@ -718,8 +776,10 @@ location of this file.
 Now we can configure HugoPhotoSwipe to use SmartCrop.js. To do this, open the 
 ``hugophotoswipe.yml`` file, and edit the following lines to:
 
+```yaml
     smartcrop_js_path: /path/to/smartcrop-cli.js
     use_smartcrop_js: True
+```
 
 That's it! HugoPhotoSwipe should now use SmartCrop.js for thumbnail 
 generation.
